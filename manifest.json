@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Connections Check-In",
+  "version": "0.1.0",
+  "description": "Local-only WhatsApp relationship dashboard for reply nudges and catch-up cadence.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "src/content/whatsapp-scraper.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Connections Check-In"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/dashboard/dashboard.html",
+        "src/dashboard/dashboard.css",
+        "src/dashboard/dashboard.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

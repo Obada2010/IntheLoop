@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connections Check-In</title>
+    <link rel="stylesheet" href="./dashboard.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Quiet relationship dashboard</p>
+          <h1>Connections Check-In</h1>
+          <p class="hero-copy">
+            WhatsApp conversations that need attention, without reopening the full social firehose.
+          </p>
+        </div>
+        <div class="hero-stats" id="summary-cards"></div>
+      </header>
+
+      <main class="layout">
+        <section class="panel queue-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Short-term</p>
+              <h2>Needs Reply</h2>
+            </div>
+            <button id="refresh-button" class="ghost-button" type="button">Refresh</button>
+          </div>
+          <div id="needs-reply-list" class="contact-list"></div>
+        </section>
+
+        <section class="panel queue-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Long-term</p>
+              <h2>Catch Up</h2>
+            </div>
+          </div>
+          <div id="catch-up-list" class="contact-list"></div>
+        </section>
+
+        <section class="panel full-width">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Tracked contacts</p>
+              <h2>Contact Settings</h2>
+            </div>
+            <p class="meta" id="sync-meta">Waiting for sync</p>
+          </div>
+          <div id="contacts-grid" class="contacts-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="summary-card-template">
+      <article class="summary-card">
+        <span class="summary-label"></span>
+        <strong class="summary-value"></strong>
+      </article>
+    </template>
+
+    <template id="queue-item-template">
+      <article class="queue-item">
+        <div class="queue-copy">
+          <div class="queue-title-row">
+            <h3 class="queue-title"></h3>
+            <span class="queue-pill"></span>
+          </div>
+          <p class="queue-snippet"></p>
+          <p class="queue-meta"></p>
+        </div>
+        <div class="queue-actions">
+          <button class="ghost-button review-button" type="button">Reviewed</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="contact-card-template">
+      <article class="contact-card">
+        <div class="contact-head">
+          <div>
+            <h3 class="contact-name"></h3>
+            <p class="contact-meta"></p>
+          </div>
+          <label class="toggle">
+            <input class="pin-input" type="checkbox">
+            <span>Top contact</span>
+          </label>
+        </div>
+        <label class="field">
+          <span>Cadence (days)</span>
+          <input class="cadence-input" type="number" min="1" max="180">
+        </label>
+        <label class="field">
+          <span>Group override</span>
+          <select class="group-input">
+            <option value="auto">Auto detect</option>
+            <option value="false">Personal chat</option>
+            <option value="true">Group chat</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Notes</span>
+          <textarea class="notes-input" rows="3" placeholder="Birthdays, milestones, follow-ups..."></textarea>
+        </label>
+        <button class="save-button" type="button">Save</button>
+      </article>
+    </template>
+
+    <script type="module" src="./dashboard.js"></script>
+  </body>
+</html>
